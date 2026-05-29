@@ -230,9 +230,19 @@
     openFirewall = true;
   };
 
+  # mDNS for device discovery (gnome-network-displays, etc.)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      addresses = true;
+    };
+  };
+
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 24800 ]; # deskflow server
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 24800 7236 7250 ]; # deskflow server; gnome-network-displays (WFD/Miracast RTSP)
+  networking.firewall.allowedUDPPorts = [ 7236 7250 ]; # gnome-network-displays (WFD/Miracast)
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
