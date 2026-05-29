@@ -242,7 +242,7 @@
 
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 24800 7236 7250 ]; # deskflow server; gnome-network-displays (WFD/Miracast RTSP)
-  networking.firewall.allowedUDPPorts = [ 7236 7250 ]; # gnome-network-displays (WFD/Miracast)
+  networking.firewall.allowedUDPPorts = [ 5353 7236 7250 ]; # 5353 mDNS; gnome-network-displays (WFD/Miracast)
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
