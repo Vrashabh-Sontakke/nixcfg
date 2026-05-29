@@ -202,7 +202,6 @@
     nixd
     neovim
     thinkfan
-    gnome-network-displays
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -230,19 +229,9 @@
     openFirewall = true;
   };
 
-  # mDNS for device discovery (gnome-network-displays, etc.)
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
-    };
-  };
-
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 24800 7236 7250 ]; # deskflow server; gnome-network-displays (WFD/Miracast RTSP)
-  networking.firewall.allowedUDPPorts = [ 5353 7236 7250 ]; # 5353 mDNS; gnome-network-displays (WFD/Miracast)
+  networking.firewall.allowedTCPPorts = [ 24800 ]; # deskflow server
+  # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
