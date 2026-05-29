@@ -202,6 +202,7 @@
     nixd
     neovim
     thinkfan
+    gnome-network-displays
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
