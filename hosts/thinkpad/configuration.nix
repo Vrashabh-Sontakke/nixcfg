@@ -191,6 +191,10 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  fonts.packages = with pkgs; [
+    corefonts
+  ];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -202,6 +206,7 @@
     nixd
     neovim
     thinkfan
+    onlyoffice-desktopeditors
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
