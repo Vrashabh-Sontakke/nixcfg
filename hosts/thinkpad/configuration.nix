@@ -208,6 +208,7 @@
     thinkfan
     onlyoffice-desktopeditors
     nextcloud-client
+    thunderbird
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
