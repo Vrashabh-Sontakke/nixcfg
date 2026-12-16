@@ -174,6 +174,9 @@
     extraOptions = [ "--loadavg-target" "2.0" ]; # back off when the laptop is busy
   };
 
+  # Cap the systemd journal on disk (was ~800M)
+  services.journald.settings.Journal.SystemMaxUse = "200M";
+
   # Docker
   virtualisation.docker = {
     enable = true;
