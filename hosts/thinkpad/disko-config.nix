@@ -48,9 +48,10 @@
                     mountpoint = "/var/log";
                     mountOptions = [ "compress=zstd" "noatime"];
                   };
+                  # Swapfile retired: btrfs swapfiles only work on single-device
+                  # filesystems, and / now also spans nvme0n1p4. Swap is on p5 below.
                   "/swap" = {
-                    mountpoint         = "/swap";
-                    swap.swapfile.size = "16G";
+                    mountpoint = "/swap";
                   };
                 };
               };
@@ -72,6 +73,11 @@
       };
     };
   };
+  # NOTE: the live disk no longer matches the layout above (applied by hand, not by disko):
+  #   p3 ext4 "data" 150G, p4 ~209G added to the btrfs root, p5 16G swap.
+  # Do NOT run disko against this disk - it would reformat it.
+  swapDevices = [ { device = "/dev/disk/by-partlabel/swap"; } ]; # GPT name of p5
+
   fileSystems."/persist".neededForBoot = true;
   fileSystems."/var/log".neededForBoot = true;
 }

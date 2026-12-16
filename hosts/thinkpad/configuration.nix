@@ -159,6 +159,21 @@
   # services.xserver.libinput.enable = true;
   
   
+  # Btrfs: monthly scrub to detect/repair silent corruption
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
+
+  # Btrfs: background block-level deduplication (bees)
+  services.beesd.filesystems.root = {
+    spec = "LABEL=nixos";
+    hashTableSizeMB = 256; # ~enough for a 100G filesystem
+    verbosity = "crit";
+    extraOptions = [ "--loadavg-target" "2.0" ]; # back off when the laptop is busy
+  };
+
   # Docker
   virtualisation.docker = {
     enable = true;
