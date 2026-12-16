@@ -209,7 +209,20 @@
     onlyoffice-desktopeditors
     nextcloud-client
     thunderbird
+    gnomeExtensions.appindicator
+    gnomeExtensions.dash-to-panel
+    gnomeExtensions.caffeine
+    gnomeExtensions.freon
   ];
+
+  # GSConnect (KDE Connect for GNOME); also opens firewall ports 1714-1764
+  programs.kdeconnect = {
+    enable = true;
+    package = pkgs.gnomeExtensions.gsconnect;
+  };
+
+  # Needed for AppIndicator tray icons
+  services.udev.packages = [ pkgs.gnome-settings-daemon ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
