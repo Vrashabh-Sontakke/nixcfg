@@ -168,7 +168,9 @@
 
   # Btrfs: background block-level deduplication (bees)
   services.beesd.filesystems.root = {
-    spec = "LABEL=nixos";
+    # Mount path, not LABEL=/UUID=: root spans p2+p4 (same label & UUID), and the
+    # by-label link may point at p4 while / is mounted from p2, so findmnt fails.
+    spec = "/";
     hashTableSizeMB = 512; # sized for the ~310G root (p2 + p4); must be a multiple of 16
     verbosity = "crit";
     extraOptions = [ "--loadavg-target" "2.0" ]; # back off when the laptop is busy
